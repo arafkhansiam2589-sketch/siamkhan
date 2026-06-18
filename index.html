@@ -1,0 +1,853 @@
+	<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Mania Siam | Hello, Bangladesh!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0..1&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--on-surface);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font: inherit; }
+ul, ol { list-style: none; }
+::selection { background: var(--accent); color: #fff; }
+
+/* ─── Design Tokens ────────────────────────────────────── */
+:root {
+  --accent:        #037CFF;
+  --accent-20:     rgba(3,124,255,.2);
+  --accent-05:     rgba(3,124,255,.05);
+  --bg:            #12131c;
+  --surface-card:  #11131f;
+  --surface-cont:  #1e1f29;
+  --surface-low:   #1a1b24;
+  --surface-lowest:#0d0e17;
+  --on-surface:    #e3e1ef;
+  --on-variant:    #c1c6d7;
+  --muted:         #a1a1aa;
+  --outline:       #1e2940;
+  --radius:        .5rem;
+  --radius-lg:     .75rem;
+  --radius-xl:     1rem;
+  --transition:    .2s ease;
+  --inst-bg:       #12131c;
+  --inst-text:     #e3e1ef;
+  --cyan:          #00F5FF;
+}
+
+html.light {
+  --bg:            #ffffff;
+  --surface-card:  #ffffff;
+  --surface-cont:  #f8fafc;
+  --surface-low:   #f8fafc;
+  --surface-lowest:#f1f5f9;
+  --on-surface:    #0f172a;
+  --on-variant:    #334155;
+  --muted:         #64748b;
+  --outline:       #e2e8f0;
+  --inst-bg:       #ffffff;
+  --inst-text:     #0f172a;
+}
+html.light body { background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px); background-size: 24px 24px; }
+html.light nav { background: rgba(255,255,255,.95) !important; }
+html.light .glass-panel { background: rgba(255,255,255,.85) !important; border-color: var(--outline) !important; }
+
+/* ─── Utility ──────────────────────────────────────────── */
+.material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; vertical-align: middle; }
+.fill-icon .material-symbols-outlined { font-variation-settings:'FILL' 1; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+@media(min-width:768px){ .container { padding: 0 2.5rem; } }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ─── Typography ───────────────────────────────────────── */
+.t-display { font-family:'Hanken Grotesk',sans-serif; font-size: clamp(2rem,5vw,3rem); line-height:1.15; font-weight:700; letter-spacing:-.02em; }
+.t-display-xl { font-family:'Hanken Grotesk',sans-serif; font-size: clamp(2rem,5vw,3rem); line-height:1.15; font-weight:800; letter-spacing:-.02em; }
+.t-headline { font-family:'Hanken Grotesk',sans-serif; font-size: clamp(1.5rem,3vw,1.875rem); line-height:1.3; font-weight:600; }
+.t-title    { font-family:'Hanken Grotesk',sans-serif; font-size:1.375rem; line-height:1.4; font-weight:600; }
+.t-body-lg  { font-size:1.125rem; line-height:1.75; }
+.t-body     { font-size:1rem; line-height:1.6; }
+.t-label    { font-family:'JetBrains Mono',monospace; font-size:.875rem; letter-spacing:.05em; font-weight:500; }
+.t-label-sm { font-family:'JetBrains Mono',monospace; font-size:.75rem; font-weight:500; }
+
+/* ─── Pages ────────────────────────────────────────────── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ─── Nav ──────────────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--outline);
+  backdrop-filter: blur(8px);
+  transition: background var(--transition), border-color var(--transition);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 4rem; gap: 1rem;
+  max-width: 1280px; margin: 0 auto; padding: 0 1rem;
+}
+@media(min-width:768px){ .nav-inner { padding: 0 2.5rem; } }
+.brand { display:flex; align-items:center; gap:.5rem; cursor:pointer; }
+.brand img { height:2.5rem; width:2.5rem; object-fit:contain; transition:transform var(--transition); }
+.brand:hover img { transform:scale(1.05); }
+.brand-name {
+  font-family:'Hanken Grotesk',sans-serif; font-size:1.1rem; font-weight:700;
+  color:var(--accent); white-space:nowrap;
+  text-shadow: 0 2px 0 rgba(0,60,160,.3), 0 1px 3px rgba(3,124,255,.2);
+  transition: text-shadow .15s ease, transform .12s ease;
+  display: inline-block;
+}
+.brand:hover .brand-name { text-shadow: 0 3px 0 rgba(0,60,160,.35), 0 2px 8px rgba(3,124,255,.3); transform: translateY(-1px); }
+.brand:active .brand-name { text-shadow: none; transform: translateY(1px); }
+@media(max-width:479px){ .brand-name { display:none; } }
+
+.nav-actions { display:flex; align-items:center; gap:.5rem; flex-shrink:0; }
+
+.btn-icon {
+  width:2.5rem; height:2.5rem; display:flex; align-items:center; justify-content:center;
+  border-radius:var(--radius); cursor:pointer;
+  background: #e8eaf0; color: #5a6070; border: none;
+  box-shadow: 4px 4px 8px rgba(0,0,0,.18), -3px -3px 7px rgba(255,255,255,.65), 0 2px 0 rgba(0,0,0,.12);
+  transition: box-shadow .15s ease, transform .12s ease, color .15s ease;
+}
+.btn-icon:hover { color: #333a50; box-shadow: 5px 5px 10px rgba(0,0,0,.22), -4px -4px 9px rgba(255,255,255,.75), 0 3px 0 rgba(0,0,0,.12); transform: translateY(-1px); }
+.btn-icon:active { transform: translateY(2px); box-shadow: inset 3px 3px 6px rgba(0,0,0,.2), inset -2px -2px 5px rgba(255,255,255,.6); color: var(--accent); }
+html.dark .btn-icon { background: #1c1e2c; color: #8892a4; box-shadow: 4px 4px 8px rgba(0,0,0,.45), -2px -2px 6px rgba(255,255,255,.04), 0 2px 0 rgba(0,0,0,.4); }
+html.dark .btn-icon:hover { color: #c8d0e0; box-shadow: 5px 5px 10px rgba(0,0,0,.5), -3px -3px 8px rgba(255,255,255,.05), 0 3px 0 rgba(0,0,0,.4); }
+html.dark .btn-icon:active { box-shadow: inset 3px 3px 7px rgba(0,0,0,.55), inset -2px -2px 5px rgba(255,255,255,.03); color: var(--accent); }
+
+.dropdown { position:relative; }
+.dropdown-btn {
+  display:flex; align-items:center; gap:.375rem; padding:.5rem 1rem;
+  border-radius:var(--radius); cursor:pointer; font-size:.875rem; font-weight:500;
+  background: #e8eaf0; color: #5a6070; border: none;
+  box-shadow: 4px 4px 8px rgba(0,0,0,.18), -3px -3px 7px rgba(255,255,255,.65), 0 2px 0 rgba(0,0,0,.12);
+  transition: box-shadow .15s ease, transform .12s ease, color .15s ease;
+}
+.dropdown-btn:hover { color: #333a50; box-shadow: 5px 5px 10px rgba(0,0,0,.22), -4px -4px 9px rgba(255,255,255,.75), 0 3px 0 rgba(0,0,0,.12); transform: translateY(-1px); }
+.dropdown-btn .chevron { transition: transform .2s ease; }
+.dropdown.open .dropdown-btn .chevron { transform: rotate(180deg); }
+html.dark .dropdown-btn { background: #1c1e2c; color: #8892a4; box-shadow: 4px 4px 8px rgba(0,0,0,.45), -2px -2px 6px rgba(255,255,255,.04), 0 2px 0 rgba(0,0,0,.4); }
+html.dark .dropdown-btn:hover { color: #c8d0e0; box-shadow: 5px 5px 10px rgba(0,0,0,.5), -3px -3px 8px rgba(255,255,255,.05), 0 3px 0 rgba(0,0,0,.4); }
+
+.dropdown-menu {
+  position:absolute; top:calc(100% + .5rem); right:0;
+  width:15rem; background:var(--surface-card); border:1px solid var(--outline);
+  border-radius:var(--radius-lg); box-shadow:0 10px 30px rgba(0,0,0,.3); padding:.5rem;
+  opacity:0; visibility:hidden; transform:translateY(-6px);
+  transition:opacity .18s ease, visibility .18s ease, transform .18s ease; z-index:100;
+}
+.dropdown.open .dropdown-menu { opacity:1; visibility:visible; transform:translateY(0); }
+.dropdown-item { display:flex; align-items:center; gap:.75rem; padding:.5rem .625rem; border-radius:calc(var(--radius) - 2px); transition:background var(--transition); }
+.dropdown-item:hover { background:var(--surface-cont); }
+.dropdown-icon { width:2rem; height:2rem; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.dropdown-item span.label { font-size:.875rem; font-weight:500; color:var(--on-surface); }
+
+.btn-primary {
+  display:inline-flex; align-items:center; gap:.375rem; padding:.5rem 1.25rem;
+  border-radius:var(--radius); font-size:.875rem; font-weight:600;
+  cursor:pointer; text-decoration:none; border:none;
+  background: var(--accent); color: #fff;
+  box-shadow: 4px 4px 10px rgba(0,0,0,.35), -2px -2px 6px rgba(255,255,255,.08), 0 2px 0 rgba(0,60,160,.6);
+  transition: box-shadow .15s ease, transform .12s ease, filter .15s ease;
+}
+.btn-primary:hover { filter: brightness(1.1); box-shadow: 5px 5px 14px rgba(0,0,0,.4), -3px -3px 8px rgba(255,255,255,.1), 0 3px 0 rgba(0,60,160,.6); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(2px); box-shadow: inset 2px 2px 6px rgba(0,0,0,.35), inset -1px -1px 4px rgba(255,255,255,.1); filter: brightness(.95); }
+
+/* ─── Shared Card Button ───────────────────────────────── */
+.card-btn {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: .45rem;
+  padding: .65rem .5rem; border-radius: .6rem;
+  font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 600;
+  text-decoration: none; cursor: pointer; border: none; outline: none;
+  background: #e8eaf0; color: #5a6070;
+  box-shadow: 4px 4px 8px rgba(0,0,0,.18), -3px -3px 7px rgba(255,255,255,.65);
+  transition: box-shadow .15s ease, transform .12s ease, background .15s ease, color .15s ease;
+}
+.card-btn .material-symbols-outlined { font-size: 1rem; flex-shrink: 0; }
+.card-btn:hover { color: #333a50; box-shadow: 5px 5px 10px rgba(0,0,0,.22), -4px -4px 9px rgba(255,255,255,.75); transform: translateY(-1px); }
+.card-btn:active { transform: translateY(1px); box-shadow: inset 3px 3px 6px rgba(0,0,0,.2), inset -2px -2px 5px rgba(255,255,255,.6); color: var(--accent); }
+html.dark .card-btn { background: #1c1e2c; color: #8892a4; box-shadow: 4px 4px 8px rgba(0,0,0,.45), -2px -2px 6px rgba(255,255,255,.04); }
+html.dark .card-btn:hover { color: #c8d0e0; box-shadow: 5px 5px 10px rgba(0,0,0,.5), -3px -3px 8px rgba(255,255,255,.05); }
+html.dark .card-btn:active { box-shadow: inset 3px 3px 7px rgba(0,0,0,.55), inset -2px -2px 5px rgba(255,255,255,.03); color: var(--accent); }
+
+/* ─── Neumorphic Card (deep dark) ──────────────────────── */
+.neumorphic-card {
+  background: linear-gradient(145deg, rgba(20,22,36,.95), rgba(18,19,28,.95));
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.05), 8px 8px 16px rgba(0,0,0,.4), -4px -4px 12px rgba(3,124,255,.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-lg);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+html.light .neumorphic-card { background: rgba(255,255,255,.9); box-shadow: inset 1px 1px 0 rgba(255,255,255,.8), 8px 8px 16px rgba(0,0,0,.08), -4px -4px 12px rgba(3,124,255,.04); border-color: var(--outline); }
+
+/* ─── Section Spacing ──────────────────────────────────── */
+.section { padding:3.5rem 0; }
+@media(min-width:768px){ .section { padding:5rem 0; } }
+.section-header { text-align:center; margin-bottom:2.5rem; }
+.section-header p { color:var(--muted); margin-top:.375rem; }
+
+/* ═══════════════════════════════════════════════════════
+   PAGE 1 — HOME
+═══════════════════════════════════════════════════════ */
+.hero {
+  position:relative; overflow:hidden;
+  padding: 3.5rem 0 4rem;
+}
+@media(min-width:768px){ .hero { padding: 5rem 0 6rem; } }
+.hero-bg { position:absolute; inset:0; z-index:0; background: linear-gradient(to bottom, var(--bg), var(--surface-low)); }
+.hero-orb { position:absolute; border-radius:50%; pointer-events:none; background:var(--accent-05); filter:blur(64px); z-index:0; }
+.hero-grid { display:grid; grid-template-columns:1fr; gap:2rem; align-items:center; position:relative; z-index:1; }
+@media(min-width:1024px){ .hero-grid { grid-template-columns:1fr 1fr; gap:1.5rem; } }
+.hero-text { display:flex; flex-direction:column; gap:1rem; text-align:center; order:2; }
+@media(min-width:1024px){ .hero-text { text-align:left; order:1; } }
+.hero-badge { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; }
+@media(min-width:1024px){ .hero-badge { justify-content:flex-start; } }
+.hero-ctas { display:flex; flex-direction:row; flex-wrap:wrap; gap:.75rem; margin-top:1.5rem; justify-content:center; }
+@media(min-width:1024px){ .hero-ctas { justify-content:flex-start; } }
+
+.btn-hero-primary, .btn-hero-secondary {
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:.875rem 1.75rem; border-radius:var(--radius);
+  font-family:'JetBrains Mono',monospace; font-size:.875rem; font-weight:600;
+  border: none; outline: none; cursor: pointer; text-decoration: none;
+  transition: box-shadow .15s ease, transform .12s ease, filter .15s ease;
+}
+.btn-hero-primary { background: var(--accent); color: #fff; box-shadow: 4px 4px 10px rgba(0,0,0,.35), -2px -2px 6px rgba(255,255,255,.08), 0 2px 0 rgba(0,60,160,.6); }
+.btn-hero-primary:hover { filter: brightness(1.1); box-shadow: 5px 5px 14px rgba(0,0,0,.4), -3px -3px 8px rgba(255,255,255,.1), 0 3px 0 rgba(0,60,160,.6); transform: translateY(-1px); }
+.btn-hero-primary:active { transform: translateY(2px); box-shadow: inset 2px 2px 6px rgba(0,0,0,.35), inset -1px -1px 4px rgba(255,255,255,.1); filter: brightness(.95); }
+.btn-hero-secondary { background: #e8eaf0; color: #5a6070; box-shadow: 4px 4px 8px rgba(0,0,0,.18), -3px -3px 7px rgba(255,255,255,.65), 0 2px 0 rgba(0,0,0,.15); }
+.btn-hero-secondary:hover { color: #333a50; box-shadow: 5px 5px 10px rgba(0,0,0,.22), -4px -4px 9px rgba(255,255,255,.75), 0 3px 0 rgba(0,0,0,.15); transform: translateY(-1px); }
+.btn-hero-secondary:active { transform: translateY(2px); box-shadow: inset 3px 3px 6px rgba(0,0,0,.2), inset -2px -2px 5px rgba(255,255,255,.6); color: var(--accent); }
+html.dark .btn-hero-secondary { background: #1c1e2c; color: #8892a4; box-shadow: 4px 4px 8px rgba(0,0,0,.45), -2px -2px 6px rgba(255,255,255,.04), 0 2px 0 rgba(0,0,0,.4); }
+html.dark .btn-hero-secondary:hover { color: #c8d0e0; box-shadow: 5px 5px 10px rgba(0,0,0,.5), -3px -3px 8px rgba(255,255,255,.05), 0 3px 0 rgba(0,0,0,.4); }
+html.dark .btn-hero-secondary:active { box-shadow: inset 3px 3px 7px rgba(0,0,0,.55), inset -2px -2px 5px rgba(255,255,255,.03); color: var(--accent); }
+
+.hero-visual {
+  position:relative; order:1; width:100%;
+  height:280px; border-radius:var(--radius-xl); overflow:hidden;
+  border:1px solid var(--outline);
+}
+@media(min-width:480px){ .hero-visual { height:360px; } }
+@media(min-width:768px){ .hero-visual { height:480px; } }
+@media(min-width:1024px){ .hero-visual { order:2; height:520px; } }
+
+#bento-slideshow { position:absolute; inset:0; background-size:cover; background-position:center; transition:background-image .8s ease, transform .5s ease; }
+.hero-visual:hover #bento-slideshow { transform:scale(1.04); }
+.visual-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,.15) 60%,transparent); }
+
+.badge-play {
+  position:absolute; bottom:1.25rem; right:1.25rem;
+  width:2.5rem; height:2.5rem; border-radius:50%;
+  background:var(--accent); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  z-index:2; transition:transform var(--transition), box-shadow var(--transition);
+}
+.badge-play:hover { transform:scale(1.1); box-shadow:0 0 16px rgba(3,124,255,.5); }
+
+/* Course Cards (home) */
+.courses-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media(min-width:540px){ .courses-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(min-width:768px){ .courses-grid { gap: 1.5rem; } }
+
+.course-card {
+  display: flex; flex-direction: column;
+  background: var(--surface-card); border: 1px solid var(--outline);
+  border-radius: var(--radius-lg); overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.course-card:hover { border-color: var(--accent); box-shadow: 0 8px 32px rgba(3,124,255,.15); transform: translateY(-3px); }
+.card-thumb { width: 100%; aspect-ratio: 16 / 9; position: relative; overflow: hidden; background: var(--surface-low); flex-shrink: 0; }
+.card-thumb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+.course-card:hover .card-thumb-img { transform: scale(1.07); }
+.card-actions { display: flex; flex-direction: row; gap: .6rem; padding: .75rem .75rem .9rem; }
+
+/* Institutions */
+.institutions-section { padding: 60px 0; background-color: var(--inst-bg); text-align: center; overflow: hidden; }
+.marquee-wrapper { position: relative; width: 100%; overflow: hidden; display: flex; margin-top: 50px; mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+.institutions-track { display: flex; align-items: center; gap: 60px; width: max-content; animation: scrollLogos 25s linear infinite; }
+.marquee-wrapper:hover .institutions-track { animation-play-state: paused; }
+.institution-logo { display:flex; justify-content:center; align-items:center; flex-shrink:0; }
+.institution-logo img { max-width:90px; height:auto; max-height:90px; object-fit:contain; }
+@keyframes scrollLogos { 0%{ transform: translateX(0); } 100%{ transform: translateX(-50%); } }
+
+/* Instructors */
+.instructors-grid { display:grid; grid-template-columns:1fr; gap:1.5rem; justify-items:center; }
+@media(min-width:640px){ .instructors-grid { grid-template-columns:repeat(2,1fr); max-width:700px; margin:0 auto; } }
+
+.instructor-card {
+  background:var(--surface-card); border:1px solid var(--outline);
+  border-radius:var(--radius-xl); padding:2rem 1.5rem;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  position:relative; overflow:hidden; width:100%;
+  transition:box-shadow .3s ease;
+}
+.instructor-card:hover { box-shadow:0 12px 40px rgba(3,124,255,.1); }
+.instructor-card::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:8rem; height:8rem; background:var(--accent-05); border-radius:50%; filter:blur(40px); opacity:0; transition:opacity .3s; }
+.instructor-card:hover::before { opacity:1; }
+
+.avatar-ring { width:5.5rem; height:5.5rem; border-radius:50%; border:2px solid var(--accent); padding:3px; margin-bottom:1.25rem; position:relative; z-index:1; background:var(--surface-cont); }
+.avatar-ring img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+.instructor-subject { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--accent); margin-bottom:1.25rem; }
+.meta-list { width:100%; display:flex; flex-direction:column; gap:.875rem; text-align:left; }
+.meta-item { display:flex; align-items:flex-start; gap:.625rem; }
+.meta-item .material-symbols-outlined { color:var(--muted); font-size:1.25rem; flex-shrink:0; margin-top:.125rem; }
+.meta-label { font-family:'JetBrains Mono',monospace; font-size:.65rem; color:var(--muted); text-transform:uppercase; margin-bottom:.125rem; }
+.meta-value { font-size:.9rem; color:var(--on-surface); }
+
+/* Newsletter */
+.newsletter-wrap {
+  background:var(--accent); color:#fff; border-radius:var(--radius-xl);
+  padding:2rem 1.5rem; position:relative; overflow:hidden;
+  box-shadow:0 20px 60px rgba(3,124,255,.25);
+}
+@media(min-width:768px){ .newsletter-wrap { padding:3rem; } }
+.newsletter-wrap::before { content:''; position:absolute; top:-4rem; right:-4rem; width:12rem; height:12rem; background:rgba(255,255,255,.08); border-radius:50%; filter:blur(40px); }
+.newsletter-wrap::after { content:''; position:absolute; bottom:-4rem; left:-4rem; width:10rem; height:10rem; background:rgba(0,0,0,.08); border-radius:50%; filter:blur(40px); }
+.newsletter-inner { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:1.5rem; }
+@media(min-width:768px){ .newsletter-inner { flex-direction:row; } }
+.newsletter-icon { display:none; width:7rem; height:7rem; background:rgba(255,255,255,.2); border-radius:var(--radius-xl); align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.3); flex-shrink:0; }
+@media(min-width:768px){ .newsletter-icon { display:flex; } }
+.newsletter-body { text-align:center; }
+@media(min-width:768px){ .newsletter-body { text-align:left; } }
+.newsletter-body h2 { font-family:'Hanken Grotesk',sans-serif; font-size:clamp(1.25rem,2.5vw,1.75rem); font-weight:600; margin-bottom:.375rem; }
+.newsletter-body p { opacity:.9; font-size:.95rem; margin-bottom:1.25rem; }
+.btn-subscribe {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: #fff; color: var(--accent); padding: .75rem 2rem;
+  border-radius: var(--radius); font-family: 'JetBrains Mono', monospace;
+  font-size: .875rem; font-weight: 700; white-space: nowrap;
+  text-decoration: none; border: none; cursor: pointer;
+  box-shadow: 4px 4px 10px rgba(0,0,0,.25), -2px -2px 6px rgba(255,255,255,.5), 0 3px 0 rgba(0,60,160,.35);
+  transition: box-shadow .15s ease, transform .12s ease, filter .15s ease;
+}
+.btn-subscribe:hover { filter: brightness(1.04); box-shadow: 5px 5px 14px rgba(0,0,0,.3), -3px -3px 8px rgba(255,255,255,.55), 0 4px 0 rgba(0,60,160,.35); transform: translateY(-2px); }
+.btn-subscribe:active { transform: translateY(2px); box-shadow: inset 3px 3px 6px rgba(0,0,0,.15), inset -2px -2px 5px rgba(255,255,255,.7); filter: brightness(.97); }
+
+/* ═══════════════════════════════════════════════════════
+   PAGE 2 — COURSES LIST
+═══════════════════════════════════════════════════════ */
+.page-courses { padding: 2rem 0 5rem; }
+.filter-scroll { display:flex; gap:.75rem; overflow-x:auto; padding-bottom:.75rem; }
+.filter-scroll::-webkit-scrollbar { display:none; }
+.filter-btn {
+  white-space:nowrap; padding:.5rem 1.25rem; border-radius:9999px;
+  font-size:.875rem; font-weight:500; cursor:pointer; border:none;
+  background: var(--surface-low); color: var(--on-variant);
+  border: 1px solid var(--outline);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.filter-btn:hover { color: var(--on-surface); }
+.filter-btn.active { background: rgba(3,124,255,.15); color: var(--accent); border-color: rgba(3,124,255,.5); }
+
+.course-list-card {
+  display:flex; flex-direction:column; gap:1.5rem;
+  padding:1.25rem; border-radius:var(--radius-xl);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+@media(min-width:1024px){ .course-list-card { flex-direction:row; gap:2rem; } }
+.course-list-card:hover { transform: translateY(-4px); box-shadow: inset 1px 1px 0 rgba(255,255,255,.08), 12px 12px 24px rgba(0,0,0,.5), -6px -6px 16px rgba(3,124,255,.08); }
+
+.course-list-thumb { width:100%; border-radius:var(--radius-lg); overflow:hidden; position:relative; aspect-ratio:16/9; flex-shrink:0; }
+@media(min-width:1024px){ .course-list-thumb { width:33%; } }
+.course-list-thumb img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; display:block; }
+.course-list-card:hover .course-list-thumb img { transform:scale(1.05); }
+
+.subject-badge {
+  position:absolute; top:.6rem; left:.6rem;
+  padding:.25rem .75rem; border-radius:9999px;
+  font-family:'JetBrains Mono',monospace; font-size:.7rem; font-weight:500; letter-spacing:.08em;
+  background:rgba(18,19,28,.85); backdrop-filter:blur(8px);
+  border:1px solid;
+}
+.badge-physics { color: var(--cyan); border-color: rgba(0,245,255,.3); }
+.badge-math    { color: #ffb695; border-color: rgba(255,182,149,.3); }
+.badge-chem    { color: #a2caf9; border-color: rgba(162,202,249,.3); }
+.badge-eng     { color: var(--accent); border-color: rgba(3,124,255,.3); }
+.badge-med     { color: #f43f5e; border-color: rgba(244,63,94,.3); }
+.badge-ssc     { color: #a855f7; border-color: rgba(168,85,247,.3); }
+.badge-hsc     { color: #6366f1; border-color: rgba(99,102,241,.3); }
+
+.course-info { display:flex; flex-direction:column; gap:1rem; flex:1; }
+.course-info h2 { font-family:'Hanken Grotesk',sans-serif; font-size:1.25rem; font-weight:600; color:var(--on-surface); }
+.enrolled-tag { display:flex; align-items:center; gap:.375rem; font-size:.875rem; color:var(--muted); }
+.course-info-actions { display:flex; gap:.75rem; margin-top:auto; }
+
+/* ═══════════════════════════════════════════════════════
+   PAGE 3 — COURSE DETAIL / ENROLLMENT
+═══════════════════════════════════════════════════════ */
+.page-detail { padding: 2rem 0 5rem; }
+
+.detail-thumb-wrap {
+  border-radius:var(--radius-xl); overflow:hidden;
+  border:1px solid var(--outline); margin-bottom:2rem;
+}
+.detail-thumb-img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+.detail-thumb-overlay { padding:1.25rem 1.5rem; display:flex; flex-direction:column; gap:1rem; }
+@media(min-width:768px){ .detail-thumb-overlay { flex-direction:row; align-items:center; justify-content:space-between; } }
+
+.course-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem; }
+@media(min-width:480px){ .course-stats { grid-template-columns:repeat(4,1fr); } }
+.stat-item { display:flex; align-items:center; gap:.4rem; font-size:.85rem; color:var(--muted); }
+.stat-item .material-symbols-outlined { color:var(--accent); font-size:1.1rem; }
+
+.price-enroll { display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+.price-block .price-label { font-size:.8rem; color:var(--muted); margin-bottom:.25rem; }
+.price-block .price-main { font-size:2rem; font-weight:700; color:var(--accent); }
+.price-block .price-old { font-size:1rem; color:var(--muted); text-decoration:line-through; margin-left:.5rem; opacity:.7; }
+
+.btn-enroll {
+  display:inline-flex; align-items:center; gap:.5rem; padding:.875rem 1.75rem;
+  border-radius:var(--radius-lg); font-size:.9rem; font-weight:700;
+  border:none; cursor:pointer; white-space:nowrap;
+  background: #1c3227; color: #e3e1ef;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.1), 4px 4px 12px rgba(0,0,0,.5), -2px -2px 8px rgba(3,124,255,.1);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.btn-enroll:hover { transform:translateY(-2px); box-shadow: inset 1px 1px 0 rgba(255,255,255,.15), 6px 6px 16px rgba(0,0,0,.6), -2px -2px 10px rgba(3,124,255,.2); }
+.btn-enroll:active { transform:translateY(1px); box-shadow: inset 2px 2px 4px rgba(0,0,0,.4), inset -1px -1px 0 rgba(255,255,255,.05); }
+.btn-enroll .material-symbols-outlined { color:var(--cyan); }
+html.light .btn-enroll { background:#e8f5ee; color:#0f172a; }
+
+.detail-grid { display:grid; grid-template-columns:1fr; gap:1.5rem; }
+@media(min-width:768px){ .detail-grid { grid-template-columns:1fr 1fr; } }
+
+.detail-panel { padding:1.25rem; }
+.detail-panel h3 { font-family:'Hanken Grotesk',sans-serif; font-size:1.125rem; font-weight:600; color:var(--accent); margin-bottom:1rem; display:flex; align-items:center; gap:.5rem; }
+.detail-panel ul { display:flex; flex-direction:column; gap:.75rem; }
+.detail-panel li { display:flex; align-items:flex-start; gap:.625rem; font-size:.9rem; color:var(--on-variant); }
+.detail-panel li .material-symbols-outlined { color:var(--cyan); font-size:1.1rem; flex-shrink:0; margin-top:.1rem; }
+.detail-panel li strong { color:var(--on-surface); }
+
+/* Description prose */
+.detail-prose { font-size:.95rem; line-height:1.75; color:var(--on-variant); }
+.detail-prose p + p { margin-top:1rem; }
+
+/* FAQ */
+.faq-item { border:1px solid var(--outline); border-radius:var(--radius-lg); overflow:hidden; margin-bottom:.75rem; }
+.faq-btn { width:100%; display:flex; justify-content:space-between; align-items:center; padding:1rem 1.25rem; background:transparent; cursor:pointer; font-size:.95rem; font-weight:500; color:var(--on-surface); text-align:left; transition:background var(--transition); }
+.faq-btn:hover { background:var(--surface-cont); }
+.faq-btn .faq-chevron { transition:transform .25s ease; flex-shrink:0; color:var(--muted); }
+.faq-btn.open .faq-chevron { transform:rotate(180deg); }
+.faq-body { display:none; padding:0 1.25rem 1rem; border-top:1px solid var(--outline); background:var(--surface-lowest); }
+.faq-body p { padding-top:1rem; font-size:.9rem; color:var(--on-variant); line-height:1.7; }
+.faq-btn.open + .faq-body { display:block; }
+
+/* ─── Back Button ──────────────────────────────────────── */
+.btn-back {
+  display:inline-flex; align-items:center; gap:.4rem; padding:.5rem 1rem;
+  border-radius:var(--radius); font-size:.875rem; font-weight:500; margin-bottom:1.5rem;
+  border:none; cursor:pointer;
+  background: #e8eaf0; color: #5a6070;
+  box-shadow: 4px 4px 8px rgba(0,0,0,.18), -3px -3px 7px rgba(255,255,255,.65);
+  transition: box-shadow .15s ease, transform .12s ease;
+}
+.btn-back:hover { transform:translateY(-1px); color:#333a50; box-shadow: 5px 5px 10px rgba(0,0,0,.22), -4px -4px 9px rgba(255,255,255,.75); }
+.btn-back:active { transform:translateY(1px); box-shadow: inset 3px 3px 6px rgba(0,0,0,.2), inset -2px -2px 5px rgba(255,255,255,.6); color:var(--accent); }
+html.dark .btn-back { background: #1c1e2c; color: #8892a4; box-shadow: 4px 4px 8px rgba(0,0,0,.45), -2px -2px 6px rgba(255,255,255,.04); }
+html.dark .btn-back:hover { color: #c8d0e0; box-shadow: 5px 5px 10px rgba(0,0,0,.5), -3px -3px 8px rgba(255,255,255,.05); }
+html.dark .btn-back:active { box-shadow: inset 3px 3px 7px rgba(0,0,0,.55), inset -2px -2px 5px rgba(255,255,255,.03); color:var(--accent); }
+
+/* ─── Footer ───────────────────────────────────────────── */
+footer { background:var(--surface-cont); border-top:1px solid var(--outline); color:var(--on-variant); margin-top:auto; }
+.footer-inner { display:grid; grid-template-columns:1fr; gap:2.5rem; padding:2.5rem 1rem; max-width:1280px; margin:0 auto; }
+@media(min-width:768px){ .footer-inner { grid-template-columns:1fr 1fr; padding:2.5rem; } }
+@media(min-width:1024px){ .footer-inner { grid-template-columns:1.5fr 2fr; } }
+.footer-brand { display:flex; flex-direction:column; gap:.875rem; }
+.footer-brand-link { display:flex; align-items:center; gap:.5rem; }
+.footer-brand-link img { width:2rem; height:2rem; object-fit:contain; }
+.footer-desc { font-size:.9rem; line-height:1.6; }
+.social-links { display:flex; gap:1rem; }
+.social-link { transition:color var(--transition); }
+.social-link:hover { color:var(--accent); }
+.footer-links { display:flex; flex-wrap:wrap; gap:2rem; }
+.link-group h4 { font-family:'JetBrains Mono',monospace; font-size:.75rem; color:var(--on-surface); font-weight:600; text-transform:uppercase; letter-spacing:.06em; margin-bottom:.875rem; }
+.link-group { display:flex; flex-direction:column; gap:.625rem; }
+.link-group a { font-size:.9rem; transition:color var(--transition); }
+.link-group a:hover { color:var(--accent); }
+.footer-bottom { border-top:1px solid var(--outline); padding:1.25rem 1rem; max-width:1280px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:.5rem; }
+@media(min-width:768px){ .footer-bottom { flex-direction:row; justify-content:space-between; padding:1.25rem 2.5rem; } }
+.footer-bottom p { font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--muted); }
+
+nav, footer, .hero-bg, .institutions-section { transition: background-color .3s ease, border-color .3s ease; }
+</style>
+</head>
+<body>
+
+
+</head>
+<body>
+<!-- ══ NAV (shared) ══════════════════════════════════════ -->
+<nav id="main-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD24QvAguQOii3fyqDFLB6CoWYjd9RxqBWSIByP5HRsulTtDb0Gd_ssNsGv_NJ3G1qDiwDY4V2lxffDWJJFkhpEQsRLdJRWPizqY2lYvHit6rGoKn1uw9q-SSxSawCEB5p6pVTxuNtRH1TRHHoa0M9XZypSAmAYvPacYd-YiIwcBEt0pZdIlrA9LF_A6pjvvdFB90pJGRcxNu9EWgBb0HilSNgOKD0snWXXmZ0ds7DR0SMsD4j8xqiR3bSIKSPmKRUP5H41BZqr2g" alt="Physics Mania Siam">
+      <span class="brand-name">Physics Mania Siam</span>
+    </a>
+    <div class="nav-actions">
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+        <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+      </button>
+      <div class="dropdown" id="courses-dropdown">
+        <button class="dropdown-btn" id="courses-btn" aria-haspopup="true" aria-expanded="false">
+          <span class="material-symbols-outlined" style="color:var(--accent);font-size:1.2rem;">school</span>
+          <span>Courses</span>
+          <span class="material-symbols-outlined chevron" style="color:var(--muted);font-size:1rem;">expand_more</span>
+        </button>
+        <div class="dropdown-menu" role="menu">
+          <a class="dropdown-item" href="courses.html" role="menuitem">
+            <div class="dropdown-icon" style="background:rgba(168,85,247,.1)"><span class="material-symbols-outlined" style="color:#a855f7;font-size:1.1rem;">assignment</span></div>
+            <span class="label">Academic Courses</span>
+          </a>
+          <a class="dropdown-item" href="courses.html" role="menuitem">
+            <div class="dropdown-icon" style="background:rgba(99,102,241,.1)"><span class="material-symbols-outlined" style="color:#6366f1;font-size:1.1rem;">memory</span></div>
+            <span class="label">Engineering Admission</span>
+          </a>
+          <a class="dropdown-item" href="courses.html" role="menuitem">
+            <div class="dropdown-icon" style="background:rgba(20,184,166,.1)"><span class="material-symbols-outlined" style="color:#14b8a6;font-size:1.1rem;">apartment</span></div>
+            <span class="label">Varsity</span>
+          </a>
+          <a class="dropdown-item" href="courses.html" role="menuitem">
+            <div class="dropdown-icon" style="background:rgba(244,63,94,.1)"><span class="material-symbols-outlined" style="color:#f43f5e;font-size:1.1rem;">stethoscope</span></div>
+            <span class="label">Medical</span>
+          </a>
+        </div>
+      </div>
+      <a class="btn-primary" href="courses.html">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">login</span>
+        <span>Login</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main style="flex:1;display:flex;flex-direction:column;">
+<main style="flex:1;display:flex;flex-direction:column;">
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg"></div>
+    <div class="hero-orb" style="top:10%;right:-15%;width:600px;height:600px;"></div>
+    <div class="hero-orb" style="bottom:-15%;left:-10%;width:500px;height:500px;"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <span class="material-symbols-outlined" style="font-size:1rem;">school</span>
+            <span>Limitless Potential</span>
+          </div>
+          <h1 class="t-display" style="color:var(--on-surface);">
+            হ্যালো, SMART PEOPLE!<br>
+            <span style="color:var(--accent);">Physics Mania Siam</span>-এর দুনিয়ায় তোমাদের স্বাগতম
+          </h1>
+          <p class="t-body" style="color:var(--muted);max-width:36rem;">
+            —যেখানে স্বপ্নের সাথে মিশে যায় সঠিক দিশা, আর পরিশ্রম রূপ নেয় অসাধারণ সাফল্যে। বেস্ট মেন্টর ও টিচারের সঠিক দিকনির্দেশনা পেলে যেকোনো স্বপ্নই ছোঁয়া সম্ভব। তাই তোমার একাডেমিক ও অ্যাডমিশনের এক্সিলেন্স নিশ্চিত করতে আজই যুক্ত হও আমাদের সাথে!
+          </p>
+          <div class="hero-ctas">
+            <a class="btn-hero-primary" href="courses.html">
+              <span class="material-symbols-outlined" style="font-size:1.1rem;">login</span>
+              লগইন / রেজিস্ট্রেশন
+            </a>
+            <a class="btn-hero-secondary" href="courses.html">
+              <span class="material-symbols-outlined" style="font-size:1.1rem;">explore</span>
+              সব কোর্স দেখো
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual" role="img" aria-label="Course slideshow">
+          <div id="bento-slideshow" style="background-image:url('Picsart_26-06-07_01-11-59-544.jpg');background-color:#1a2535;"></div>
+          <div class="visual-overlay"></div>
+          <button class="badge-play fill-icon" aria-label="Play">
+            <span class="material-symbols-outlined">play_arrow</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section class="section" id="courses-home" aria-label="Courses">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="t-headline" style="color:var(--on-surface);">Explore Our Courses</h2>
+        <p class="t-body">Find the right path for your academic &amp; admission journey</p>
+      </div>
+      <div class="courses-grid">
+        <!-- SSC -->
+        <div class="course-card">
+          <div class="card-thumb">
+            <img class="card-thumb-img" src="Picsart_26-06-07_01-02-02-716.jpg" alt="SSC Course" onerror="this.parentElement.style.background='#1a2535';this.style.display='none'">
+          </div>
+          <div class="card-actions">
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">sell</span><span>কোর্স ফি</span></a>
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">info</span><span>বিস্তারিত</span></a>
+          </div>
+        </div>
+        <!-- HSC -->
+        <div class="course-card">
+          <div class="card-thumb">
+            <img class="card-thumb-img" src="1stpaperkkho.jpg" alt="HSC Course" onerror="this.parentElement.style.background='#0e1a2e';this.style.display='none'">
+          </div>
+          <div class="card-actions">
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">sell</span><span>কোর্স ফি</span></a>
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">info</span><span>বিস্তারিত</span></a>
+          </div>
+        </div>
+        <!-- SSC FRB -->
+        <div class="course-card">
+          <div class="card-thumb">
+            <img class="card-thumb-img" src="Picsart_26-06-07_01-11-59-544.jpg" alt="SSC FRB" onerror="this.parentElement.style.background='#0a1e1e';this.style.display='none'">
+          </div>
+          <div class="card-actions">
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">sell</span><span>কোর্স ফি</span></a>
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">info</span><span>বিস্তারিত</span></a>
+          </div>
+        </div>
+        <!-- HSC FRB -->
+        <div class="course-card">
+          <div class="card-thumb">
+            <img class="card-thumb-img" src="12.jpg" alt="HSC FRB" onerror="this.parentElement.style.background='#1e1400';this.style.display='none'">
+          </div>
+          <div class="card-actions">
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">sell</span><span>কোর্স ফি</span></a>
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">info</span><span>বিস্তারিত</span></a>
+          </div>
+        </div>
+        <!-- Engineering -->
+        <div class="course-card">
+          <div class="card-thumb">
+            <img class="card-thumb-img" src="Picsart_26-06-07_01-02-02-716.jpg" alt="Engineering" onerror="this.parentElement.style.background='#10102a';this.style.display='none'">
+          </div>
+          <div class="card-actions">
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">sell</span><span>কোর্স ফি</span></a>
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">info</span><span>বিস্তারিত</span></a>
+          </div>
+        </div>
+        <!-- Medical -->
+        <div class="course-card">
+          <div class="card-thumb">
+            <img class="card-thumb-img" src="1stpaperkkho.jpg" alt="Medical" onerror="this.parentElement.style.background='#1e0a10';this.style.display='none'">
+          </div>
+          <div class="card-actions">
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">sell</span><span>কোর্স ফি</span></a>
+            <a class="card-btn" href="detail.html"><span class="material-symbols-outlined">info</span><span>বিস্তারিত</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Institutions -->
+  <section class="institutions-section" aria-label="Top Institutions">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="t-headline" style="color:var(--inst-text);">One Step Closer To Your <span style="color:var(--accent);">Dream</span></h2>
+        <p class="t-body">Hundreds of students already learnt &amp; now they are studying at top institutions of Bangladesh</p>
+      </div>
+      <div class="marquee-wrapper">
+        <div class="institutions-track">
+          <div class="institution-logo"><img src="BUET_LOGO.svg" alt="BUET" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>BUET</span>'"></div>
+          <div class="institution-logo"><img src="RUET_logo.svg.png" alt="RUET" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>RUET</span>'"></div>
+          <div class="institution-logo"><img src="Bangladesh_Agriculture_University_logo.svg" alt="BAU" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>BAU</span>'"></div>
+          <div class="institution-logo"><img src="Dhaka_University_logo.svg" alt="DU" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>DU</span>'"></div>
+          <div class="institution-logo"><img src="RU_Official_Logo.jpg" alt="RU" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>RU</span>'"></div>
+          <div class="institution-logo"><img src="shahjalal-university-of-science-and-technology-logo-png_seeklogo-344200.png" alt="SUST" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>SUST</span>'"></div>
+          <div class="institution-logo"><img src="kuet-logo-png_seeklogo-423942.png" alt="KUET" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>KUET</span>'"></div>
+          <!-- Duplicate for seamless loop -->
+          <div class="institution-logo"><img src="BUET_LOGO.svg" alt="BUET" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>BUET</span>'"></div>
+          <div class="institution-logo"><img src="RUET_logo.svg.png" alt="RUET" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>RUET</span>'"></div>
+          <div class="institution-logo"><img src="Bangladesh_Agriculture_University_logo.svg" alt="BAU" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>BAU</span>'"></div>
+          <div class="institution-logo"><img src="Dhaka_University_logo.svg" alt="DU" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>DU</span>'"></div>
+          <div class="institution-logo"><img src="RU_Official_Logo.jpg" alt="RU" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>RU</span>'"></div>
+          <div class="institution-logo"><img src="shahjalal-university-of-science-and-technology-logo-png_seeklogo-344200.png" alt="SUST" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>SUST</span>'"></div>
+          <div class="institution-logo"><img src="kuet-logo-png_seeklogo-423942.png" alt="KUET" onerror="this.parentElement.innerHTML='<span style=\'color:var(--muted);font-size:.8rem;\'>KUET</span>'"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instructors -->
+  <section class="section" aria-label="Instructors">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="t-headline" style="color:var(--on-surface);">Meet Our <span style="color:var(--accent);">Instructors</span></h2>
+        <p class="t-body">দেশ সেরা প্রতিষ্ঠান থেকে আসা অভিজ্ঞ শিক্ষকদের কাছ থেকে শেখো</p>
+      </div>
+      <div class="instructors-grid">
+        <div class="instructor-card">
+          <div class="avatar-ring">
+            <img src="12.jpg" alt="MD.SIAM KHAN" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuD24QvAguQOii3fyqDFLB6CoWYjd9RxqBWSIByP5HRsulTtDb0Gd_ssNsGv_NJ3G1qDiwDY4V2lxffDWJJFkhpEQsRLdJRWPizqY2lYvHit6rGoKn1uw9q-SSxSawCEB5p6pVTxuNtRH1TRHHoa0M9XZypSAmAYvPacYd-YiIwcBEt0pZdIlrA9LF_A6pjvvdFB90pJGRcxNu9EWgBb0HilSNgOKD0snWXXmZ0ds7DR0SMsD4j8xqiR3bSIKSPmKRUP5H41BZqr2g'">
+          </div>
+          <h3 class="t-label" style="font-size:.95rem;color:var(--on-surface);margin-bottom:.25rem;">MD. SIAM KHAN</h3>
+          <p class="instructor-subject">Physics</p>
+          <div class="meta-list">
+            <div class="meta-item">
+              <span class="material-symbols-outlined">school</span>
+              <div><div class="meta-label">Education</div><div class="meta-value">MTE, RUET '22</div></div>
+            </div>
+            <div class="meta-item">
+              <span class="material-symbols-outlined">work_history</span>
+              <div><div class="meta-label">Experience</div><div class="meta-value">5+ Years of Teaching</div></div>
+            </div>
+            <div class="meta-item">
+              <span class="material-symbols-outlined">emoji_events</span>
+              <div><div class="meta-label">Admission Success</div><div class="meta-value">DU (Chemistry), RU (129), CUET, KUET, SUST, GST</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="instructor-card">
+          <div class="avatar-ring">
+            <img src="photo_2026-06-18_19-55-09.jpg" alt="RISAD R SOYEB" onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuD24QvAguQOii3fyqDFLB6CoWYjd9RxqBWSIByP5HRsulTtDb0Gd_ssNsGv_NJ3G1qDiwDY4V2lxffDWJJFkhpEQsRLdJRWPizqY2lYvHit6rGoKn1uw9q-SSxSawCEB5p6pVTxuNtRH1TRHHoa0M9XZypSAmAYvPacYd-YiIwcBEt0pZdIlrA9LF_A6pjvvdFB90pJGRcxNu9EWgBb0HilSNgOKD0snWXXmZ0ds7DR0SMsD4j8xqiR3bSIKSPmKRUP5H41BZqr2g'">
+          </div>
+          <h3 class="t-label" style="font-size:.95rem;color:var(--on-surface);margin-bottom:.25rem;">RISAD R SOYEB</h3>
+          <p class="instructor-subject">Mathematics</p>
+          <div class="meta-list">
+            <div class="meta-item">
+              <span class="material-symbols-outlined">school</span>
+              <div><div class="meta-label">Education</div><div class="meta-value">RUET MTE '22</div></div>
+            </div>
+            <div class="meta-item">
+              <span class="material-symbols-outlined">work_history</span>
+              <div><div class="meta-label">Experience</div><div class="meta-value">10+ Years of Experience</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YouTube CTA -->
+  <section class="section" style="padding-bottom:4rem;" aria-label="Subscribe">
+    <div class="container">
+      <div class="newsletter-wrap" style="max-width:56rem;margin:0 auto;">
+        <div class="newsletter-inner">
+          <div class="newsletter-icon">
+            <span class="material-symbols-outlined" style="font-size:3.5rem;color:#fff;">smart_display</span>
+          </div>
+          <div class="newsletter-body">
+            <h2>Subscribe to our YouTube</h2>
+            <p>Stay ahead with the latest updates, insights, and free lessons from Physics Mania Siam.</p>
+            <button class="btn-subscribe">Subscribe Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div><!-- /page-home -->
+</main>
+<!-- ══ FOOTER (shared) ════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="footer-brand-link" href="index.html">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD24QvAguQOii3fyqDFLB6CoWYjd9RxqBWSIByP5HRsulTtDb0Gd_ssNsGv_NJ3G1qDiwDY4V2lxffDWJJFkhpEQsRLdJRWPizqY2lYvHit6rGoKn1uw9q-SSxSawCEB5p6pVTxuNtRH1TRHHoa0M9XZypSAmAYvPacYd-YiIwcBEt0pZdIlrA9LF_A6pjvvdFB90pJGRcxNu9EWgBb0HilSNgOKD0snWXXmZ0ds7DR0SMsD4j8xqiR3bSIKSPmKRUP5H41BZqr2g" alt="Physics Mania Siam Logo">
+        <span class="brand-name" style="font-size:1rem;">Physics Mania Siam</span>
+      </a>
+      <p class="footer-desc">A smart online platform for board and admission exams in Bangladesh. Concept, practice, and analytics – everything in one place.</p>
+      <div class="social-links">
+        <a class="social-link" href="#" aria-label="Website"><span class="material-symbols-outlined">public</span></a>
+        <a class="social-link" href="#" aria-label="YouTube"><span class="material-symbols-outlined">smart_display</span></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="link-group">
+        <h4>Quick Links</h4>
+        <a href="#" href="courses.html">HSC Final Revision Course</a>
+        <a href="#" href="courses.html">Medical Admission Batch</a>
+        <a href="#" href="courses.html">Engineering Admission Batch</a>
+      </div>
+      <div class="link-group">
+        <h4>Legal</h4>
+        <a href="#">About Us</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">FAQ</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Physics Mania Siam. All rights reserved.</p>
+    <p>Made with care in Bangladesh 🇧🇩</p>
+  </div>
+</footer>
+
+
+
+<script>
+/* Dropdown */
+(function () {
+  const dropdown = document.getElementById('courses-dropdown');
+  const btn = document.getElementById('courses-btn');
+  if (!dropdown || !btn) return;
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = dropdown.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen);
+  });
+  document.addEventListener('click', () => {
+    dropdown.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+  dropdown.querySelectorAll('.dropdown-item').forEach(item => {
+    item.addEventListener('click', () => {
+      dropdown.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+/* Theme Toggle */
+(function () {
+  const btn  = document.getElementById('theme-toggle');
+  const icon = document.getElementById('theme-icon');
+  const html = document.documentElement;
+  function applyTheme(theme) {
+    html.classList.toggle('dark',  theme === 'dark');
+    html.classList.toggle('light', theme === 'light');
+    icon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+  }
+  const saved = localStorage.getItem('theme') || 'dark';
+  applyTheme(saved);
+  btn.addEventListener('click', () => {
+    const next = html.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('theme', next);
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const images = ['Picsart_26-06-07_01-11-59-544.jpg','Picsart_26-06-07_01-02-02-716.jpg','12.jpg'];
+  let idx = 0;
+  const el = document.getElementById('bento-slideshow');
+  if (!el) return;
+  setInterval(() => {
+    idx = (idx + 1) % images.length;
+    el.style.backgroundImage = "url('" + images[idx] + "')";
+  }, 3500);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSC 2028 Physics Academic Cycle - Physics Mania Siam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0..1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',sans-serif;background-color:var(--bg);color:var(--on-surface);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font:inherit}
+ul,ol{list-style:none}
+::selection{background:var(--accent);color:#fff}
+:root{
+  --accent:#037CFF;--accent-05:rgba(3,124,255,.05);
+  --bg:#12131c;--surface-card:#11131f;--surface-cont:#1e1f29;
+  --surface-low:#1a1b24;--surface-lowest:#0d0e17;
+  --on-surface:#e3e1ef;--on-variant:#c1c6d7;--muted:#a1a1aa;
+  --outline:#1e2940;--radius:.5rem;--radius-lg:.75rem;--radius-xl:1rem;
+  --transition:.2s ease;--cyan:#00F5FF;
+}
+html.light{--bg:#fff;--surface-card:#fff;--surface-cont:#f8fafc;--surface-low:#f8fafc;--surface-lowest:#f1f5f9;--on-surface:#0f172a;--on-variant:#334155;--muted:#64748b;--outline:#e2e8f0}
+html.light body{background-image:radial-gradient(#cbd5e1 1.5px,transparent 1.5px);background-size:24px 24px}
+html.light nav{background:rgba(255,255,255,.95)!important}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle}
+.container{max-width:1280px;margin:0 auto;padding:0 1rem}
+@media(min-width:768px){.container{padding:0 2.5rem}}
+.t-display-xl{font-family:'Hanken Grotesk',sans-serif;font-size:clamp(1.5rem,5vw,3rem);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.t-headline{font-family:'Hanken Grotesk',sans-serif;font-size:clamp(1.25rem,3vw,1.875rem);line-height:1.3;font-weight:600}
+.t-label{font-family:'JetBrains Mono',monospace;font-size:.875rem;letter-spacing:.05em;font-weight:500}
+nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--outline);backdrop-filter:blur(8px);transition:background var(--transition),border-color var(--transition)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:3.5rem;gap:.5rem;max-width:1280px;margin:0 auto;padding:0 1rem}
+@media(min-width:768px){.nav-inner{height:4rem;padding:0 2.5rem;gap:1rem}}
+.brand{display:flex;align-items:center;gap:.5rem;min-width:0}
+.brand img{height:2rem;width:2rem;object-fit:contain;flex-shrink:0;transition:transform var(--transition)}
+@media(min-width:360px){.brand img{height:2.25rem;width:2.25rem}}
+.brand:hover img{transform:scale(1.05)}
+.brand-name{font-family:'Hanken Grotesk',sans-serif;font-size:.9rem;font-weight:700;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;transition:text-shadow .15s,transform .12s;display:inline-block}
+@media(min-width:400px){.brand-name{max-width:160px;font-size:1rem}}
+@media(min-width:600px){.brand-name{max-width:none;font-size:1.1rem}}
+.nav-actions{display:flex;align-items:center;gap:.35rem;flex-shrink:0}
+@media(min-width:480px){.nav-actions{gap:.5rem}}
+.btn-icon{width:2.25rem;height:2.25rem;display:flex;align-items:center;justify-content:center;border-radius:var(--radius);background:#e8eaf0;color:#5a6070;border:none;box-shadow:4px 4px 8px rgba(0,0,0,.18),-3px -3px 7px rgba(255,255,255,.65),0 2px 0 rgba(0,0,0,.12);transition:box-shadow .15s,transform .12s,color .15s;flex-shrink:0}
+@media(min-width:768px){.btn-icon{width:2.5rem;height:2.5rem}}
+.btn-icon:hover{color:#333a50;transform:translateY(-1px)}
+.btn-icon:active{transform:translateY(2px);color:var(--accent)}
+html.dark .btn-icon{background:#1c1e2c;color:#8892a4;box-shadow:4px 4px 8px rgba(0,0,0,.45),-2px -2px 6px rgba(255,255,255,.04),0 2px 0 rgba(0,0,0,.4)}
+html.dark .btn-icon:hover{color:#c8d0e0}
+html.dark .btn-icon:active{color:var(--accent)}
+.dropdown{position:relative;display:none}
+@media(min-width:600px){.dropdown{display:block}}
+.dropdown-btn{display:flex;align-items:center;gap:.375rem;padding:.5rem .75rem;border-radius:var(--radius);font-size:.875rem;font-weight:500;background:#e8eaf0;color:#5a6070;border:none;box-shadow:4px 4px 8px rgba(0,0,0,.18),-3px -3px 7px rgba(255,255,255,.65),0 2px 0 rgba(0,0,0,.12);transition:box-shadow .15s,transform .12s,color .15s;white-space:nowrap}
+.dropdown-btn:hover{color:#333a50;transform:translateY(-1px)}
+.dropdown-btn .chevron{transition:transform .2s}
+.dropdown.open .dropdown-btn .chevron{transform:rotate(180deg)}
+html.dark .dropdown-btn{background:#1c1e2c;color:#8892a4;box-shadow:4px 4px 8px rgba(0,0,0,.45),-2px -2px 6px rgba(255,255,255,.04),0 2px 0 rgba(0,0,0,.4)}
+html.dark .dropdown-btn:hover{color:#c8d0e0}
+.dropdown-menu{position:absolute;top:calc(100% + .5rem);right:0;width:15rem;background:var(--surface-card);border:1px solid var(--outline);border-radius:var(--radius-lg);box-shadow:0 10px 30px rgba(0,0,0,.3);padding:.5rem;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,visibility .18s,transform .18s;z-index:100}
+.dropdown.open .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown-item{display:flex;align-items:center;gap:.75rem;padding:.5rem .625rem;border-radius:calc(var(--radius) - 2px);transition:background var(--transition)}
+.dropdown-item:hover{background:var(--surface-cont)}
+.dropdown-icon{width:2rem;height:2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dropdown-item span.label{font-size:.875rem;font-weight:500;color:var(--on-surface)}
+.btn-primary{display:inline-flex;align-items:center;gap:.25rem;padding:.45rem .875rem;border-radius:var(--radius);font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:none;border:none;background:var(--accent);color:#fff;box-shadow:4px 4px 10px rgba(0,0,0,.35),-2px -2px 6px rgba(255,255,255,.08),0 2px 0 rgba(0,60,160,.6);transition:box-shadow .15s,transform .12s,filter .15s;white-space:nowrap;flex-shrink:0}
+@media(min-width:480px){.btn-primary{gap:.375rem;padding:.5rem 1.25rem;font-size:.875rem}}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(2px);filter:brightness(.95)}
+.btn-primary .btn-label{display:none}
+@media(min-width:360px){.btn-primary .btn-label{display:inline}}
+.neumorphic-card{background:linear-gradient(145deg,rgba(20,22,36,.95),rgba(18,19,28,.95));box-shadow:inset 1px 1px 0 rgba(255,255,255,.05),8px 8px 16px rgba(0,0,0,.4),-4px -4px 12px rgba(3,124,255,.05);backdrop-filter:blur(12px);border:1px solid var(--outline);border-radius:var(--radius-lg)}
+html.light .neumorphic-card{background:rgba(255,255,255,.9);box-shadow:inset 1px 1px 0 rgba(255,255,255,.8),8px 8px 16px rgba(0,0,0,.08),-4px -4px 12px rgba(3,124,255,.04);border-color:var(--outline)}
+.btn-back{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .875rem;border-radius:var(--radius);font-size:.8rem;font-weight:500;margin-bottom:1.25rem;border:none;cursor:pointer;background:#e8eaf0;color:#5a6070;box-shadow:4px 4px 8px rgba(0,0,0,.18),-3px -3px 7px rgba(255,255,255,.65);transition:box-shadow .15s,transform .12s}
+@media(min-width:480px){.btn-back{font-size:.875rem;margin-bottom:1.5rem}}
+.btn-back:hover{transform:translateY(-1px);color:#333a50}
+.btn-back:active{transform:translateY(1px);color:var(--accent)}
+html.dark .btn-back{background:#1c1e2c;color:#8892a4;box-shadow:4px 4px 8px rgba(0,0,0,.45),-2px -2px 6px rgba(255,255,255,.04)}
+html.dark .btn-back:hover{color:#c8d0e0}
+html.dark .btn-back:active{color:var(--accent)}
+.page-detail{padding:1.25rem 0 4rem}
+@media(min-width:768px){.page-detail{padding:2rem 0 5rem}}
+@media(max-width:767px){.page-detail{padding-bottom:5.5rem}}
+.detail-thumb-wrap{border-radius:var(--radius-xl);overflow:hidden;border:1px solid var(--outline);margin-bottom:1.5rem}
+@media(min-width:768px){.detail-thumb-wrap{margin-bottom:2rem}}
+.detail-thumb-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.subject-badge{position:absolute;top:.6rem;left:.6rem;padding:.2rem .6rem;border-radius:9999px;font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:500;letter-spacing:.08em;background:rgba(18,19,28,.85);backdrop-filter:blur(8px);border:1px solid}
+@media(min-width:480px){.subject-badge{font-size:.7rem;padding:.25rem .75rem}}
+.badge-physics{color:#00F5FF;border-color:rgba(0,245,255,.3)}
+.badge-math{color:#ffb695;border-color:rgba(255,182,149,.3)}
+.badge-chem{color:#a2caf9;border-color:rgba(162,202,249,.3)}
+.badge-eng{color:#037CFF;border-color:rgba(3,124,255,.3)}
+.badge-med{color:#f43f5e;border-color:rgba(244,63,94,.3)}
+.badge-ssc{color:#a855f7;border-color:rgba(168,85,247,.3)}
+.detail-thumb-overlay{padding:1rem;display:flex;flex-direction:column;gap:.875rem;background:var(--surface-card)}
+@media(min-width:768px){.detail-thumb-overlay{flex-direction:row;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;gap:1rem}}
+.course-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+@media(min-width:480px){.course-stats{gap:.75rem}}
+@media(min-width:768px){.course-stats{grid-template-columns:repeat(4,1fr)}}
+.stat-item{display:flex;align-items:center;gap:.35rem;font-size:.78rem;color:var(--muted)}
+@media(min-width:480px){.stat-item{font-size:.85rem;gap:.4rem}}
+.stat-item .material-symbols-outlined{color:var(--accent);font-size:1rem;flex-shrink:0}
+.price-enroll{display:flex;flex-direction:column;gap:.75rem}
+@media(min-width:480px){.price-enroll{flex-direction:row;align-items:center;gap:1rem;flex-wrap:wrap}}
+@media(min-width:768px){.price-enroll{flex-shrink:0;gap:1.5rem}}
+.price-block .price-label{font-size:.75rem;color:var(--muted);margin-bottom:.2rem}
+.price-block .price-main{font-size:1.75rem;font-weight:700;color:var(--accent)}
+@media(min-width:480px){.price-block .price-main{font-size:2rem}}
+.price-block .price-old{font-size:.9rem;color:var(--muted);text-decoration:line-through;margin-left:.4rem;opacity:.7}
+.btn-enroll{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem 1.25rem;width:100%;border-radius:var(--radius-lg);font-size:.82rem;font-weight:700;border:none;cursor:pointer;background:#1c3227;color:#e3e1ef;box-shadow:inset 1px 1px 0 rgba(255,255,255,.1),4px 4px 12px rgba(0,0,0,.5),-2px -2px 8px rgba(3,124,255,.1);transition:transform .2s,box-shadow .2s}
+@media(min-width:480px){.btn-enroll{width:auto;font-size:.875rem;padding:.75rem 1.5rem}}
+@media(min-width:768px){.btn-enroll{padding:.875rem 1.75rem;font-size:.9rem}}
+.btn-enroll:hover{transform:translateY(-2px)}
+.btn-enroll:active{transform:translateY(1px)}
+.btn-enroll .material-symbols-outlined{color:var(--cyan);font-size:1.1rem}
+html.light .btn-enroll{background:#e8f5ee;color:#0f172a}
+.course-title-section{margin-bottom:1.5rem}
+@media(min-width:768px){.course-title-section{margin-bottom:2rem}}
+.detail-prose{font-size:.875rem;line-height:1.75;color:var(--on-variant)}
+@media(min-width:768px){.detail-prose{font-size:.95rem}}
+.detail-prose p+p{margin-top:.875rem}
+.detail-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-bottom:2rem}
+@media(min-width:600px){.detail-grid{grid-template-columns:1fr 1fr;gap:1.25rem}}
+@media(min-width:768px){.detail-grid{gap:1.5rem;margin-bottom:2.5rem}}
+.detail-panel{padding:1rem}
+@media(min-width:480px){.detail-panel{padding:1.25rem}}
+.detail-panel h3{font-family:'Hanken Grotesk',sans-serif;font-size:1rem;font-weight:600;color:var(--accent);margin-bottom:.875rem;display:flex;align-items:center;gap:.5rem}
+@media(min-width:480px){.detail-panel h3{font-size:1.125rem;margin-bottom:1rem}}
+.detail-panel ul{display:flex;flex-direction:column;gap:.625rem}
+.detail-panel li{display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--on-variant)}
+@media(min-width:480px){.detail-panel li{font-size:.9rem;gap:.625rem}}
+.detail-panel li .material-symbols-outlined{color:var(--cyan);font-size:1rem;flex-shrink:0;margin-top:.1rem}
+.detail-panel li strong{color:var(--on-surface)}
+.faq-section{margin-bottom:3rem}
+.faq-item{border:1px solid var(--outline);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:.625rem}
+.faq-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:.875rem 1rem;background:transparent;cursor:pointer;font-size:.85rem;font-weight:500;color:var(--on-surface);text-align:left;transition:background var(--transition);gap:.75rem}
+@media(min-width:480px){.faq-btn{font-size:.95rem;padding:1rem 1.25rem}}
+.faq-btn:hover{background:var(--surface-cont)}
+.faq-btn .faq-chevron{transition:transform .25s;flex-shrink:0;color:var(--muted)}
+.faq-btn.open .faq-chevron{transform:rotate(180deg)}
+.faq-body{display:none;padding:0 1rem 1rem;border-top:1px solid var(--outline);background:var(--surface-lowest)}
+@media(min-width:480px){.faq-body{padding:0 1.25rem 1rem}}
+.faq-body p{padding-top:.875rem;font-size:.82rem;color:var(--on-variant);line-height:1.7}
+@media(min-width:480px){.faq-body p{font-size:.9rem}}
+.faq-btn.open+.faq-body{display:block}
+footer{background:var(--surface-cont);border-top:1px solid var(--outline);color:var(--on-variant);margin-top:auto}
+.footer-inner{display:grid;grid-template-columns:1fr;gap:2rem;padding:2rem 1rem;max-width:1280px;margin:0 auto}
+@media(min-width:600px){.footer-inner{grid-template-columns:1fr 1fr}}
+@media(min-width:768px){.footer-inner{padding:2.5rem;gap:2.5rem}}
+@media(min-width:1024px){.footer-inner{grid-template-columns:1.5fr 2fr}}
+.footer-brand{display:flex;flex-direction:column;gap:.875rem}
+.footer-brand-link{display:flex;align-items:center;gap:.5rem}
+.footer-brand-link img{width:2rem;height:2rem;object-fit:contain}
+.footer-desc{font-size:.875rem;line-height:1.6}
+.social-links{display:flex;gap:1rem}
+.social-link{transition:color var(--transition)}
+.social-link:hover{color:var(--accent)}
+.footer-links{display:flex;flex-wrap:wrap;gap:1.5rem}
+.link-group{display:flex;flex-direction:column;gap:.625rem;min-width:120px}
+.link-group h4{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--on-surface);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.625rem}
+.link-group a{font-size:.875rem;transition:color var(--transition)}
+.link-group a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--outline);padding:1rem;max-width:1280px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
+@media(min-width:768px){.footer-bottom{flex-direction:row;justify-content:space-between;padding:1.25rem 2.5rem}}
+.footer-bottom p{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted)}
+.sticky-enroll{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface-card);border-top:1px solid var(--outline);padding:.75rem 1rem;gap:.75rem;align-items:center;z-index:40;box-shadow:0 -4px 16px rgba(0,0,0,.3)}
+@media(min-width:768px){.sticky-enroll{display:none}}
+.sticky-price{font-size:1.25rem;font-weight:700;color:var(--accent);flex-shrink:0}
+.sticky-price small{font-size:.75rem;color:var(--muted);text-decoration:line-through;margin-left:.3rem}
+.btn-enroll-sticky{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.75rem;border-radius:var(--radius-lg);font-size:.85rem;font-weight:700;border:none;cursor:pointer;background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(3,124,255,.4);transition:filter .15s,transform .1s}
+.btn-enroll-sticky:hover{filter:brightness(1.1)}
+.btn-enroll-sticky:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+<nav id="main-nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD24QvAguQOii3fyqDFLB6CoWYjd9RxqBWSIByP5HRsulTtDb0Gd_ssNsGv_NJ3G1qDiwDY4V2lxffDWJJFkhpEQsRLdJRWPizqY2lYvHit6rGoKn1uw9q-SSxSawCEB5p6pVTxuNtRH1TRHHoa0M9XZypSAmAYvPacYd-YiIwcBEt0pZdIlrA9LF_A6pjvvdFB90pJGRcxNu9EWgBb0HilSNgOKD0snWXXmZ0ds7DR0SMsD4j8xqiR3bSIKSPmKRUP5H41BZqr2g" alt="Physics Mania Siam">
+      <span class="brand-name">Physics Mania Siam</span>
+    </a>
+    <div class="nav-actions">
+      <button class="btn-icon" id="theme-toggle" aria-label="Toggle theme">
+        <span class="material-symbols-outlined" id="theme-icon">light_mode</span>
+      </button>
+      <div class="dropdown" id="courses-dropdown">
+        <button class="dropdown-btn" id="courses-btn" aria-haspopup="true" aria-expanded="false">
+          <span class="material-symbols-outlined" style="color:var(--accent);font-size:1.1rem;">school</span>
+          <span>Courses</span>
+          <span class="material-symbols-outlined chevron" style="color:var(--muted);font-size:1rem;">expand_more</span>
+        </button>
+        <div class="dropdown-menu" role="menu">
+          <a class="dropdown-item" href="courses.html" role="menuitem">
+            <div class="dropdown-icon" style="background:rgba(168,85,247,.1)"><span class="material-symbols-outlined" style="color:#a855f7;font-size:1.1rem;">assignment</span></div>
+            <span class="label">Academic Courses</span>
+          </a>
+          <a class="dropdown-item" href="courses.html" role="menuitem">
+            <div class="dropdown-icon" style="background:rgba(99,102,241,.1)"><span class="material-symbols-outlined" style="color:#6366f1;font-size:1.1rem;">memory</span></div>
+            <span class="label">Engineering Admission</span>
+          </a>
+          <a class="dropdown-item" href="courses.html" role="menuitem">
+            <div class="dropdown-icon" style="background:rgba(20,184,166,.1)"><span class="material-symbols-outlined" style="color:#14b8a6;font-size:1.1rem;">apartment</span></div>
+            <span class="label">Varsity</span>
+          </a>
+          <a class="dropdown-item" href="courses.html" role="menuitem">
+            <div class="dropdown-icon" style="background:rgba(244,63,94,.1)"><span class="material-symbols-outlined" style="color:#f43f5e;font-size:1.1rem;">stethoscope</span></div>
+            <span class="label">Medical</span>
+          </a>
+        </div>
+      </div>
+      <a class="btn-primary" href="courses.html">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">login</span>
+        <span class="btn-label">Login</span>
+      </a>
+    </div>
+  </div>
+</nav>
+<main class="page-detail">
+  <div class="container">
+    <a class="btn-back" href="courses.html">
+      <span class="material-symbols-outlined" style="font-size:1.1rem;">arrow_back</span> সব কোর্স
+    </a>
+    <div class="neumorphic-card detail-thumb-wrap">
+      <div style="position:relative;">
+        <img class="detail-thumb-img" src="Picsart_26-06-07_01-02-02-716.jpg" alt="HSC 2028 Physics Academic Cycle" onerror="this.style.display='none'">
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 60%);"></div>
+        <span class="subject-badge badge-physics">PHYSICS</span>
+      </div>
+      <div class="detail-thumb-overlay">
+        <div class="course-stats">
+          <div class="stat-item"><span class="material-symbols-outlined">group</span> 12.5k Enrolled</div>
+          <div class="stat-item"><span class="material-symbols-outlined">schedule</span> পুরো বছর</div>
+          <div class="stat-item"><span class="material-symbols-outlined">menu_book</span> 150+ Classes</div>
+          <div class="stat-item"><span class="material-symbols-outlined">quiz</span> সাপ্তাহিক পরীক্ষা</div>
+        </div>
+        <div class="price-enroll" id="desktop-enroll" style="display:none;">
+          <div class="price-block">
+            <div class="price-label">Course Price</div>
+            <div><span class="price-main">&#2547;1,000</span><span class="price-old">&#2547;1,500</span></div>
+          </div>
+          <button class="btn-enroll">
+            কোর্সটিতে এনরোল করতে লগইন করো
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="course-title-section">
+      <h1 class="t-display-xl" style="color:var(--on-surface);margin-bottom:.25rem;">HSC 2028 Physics Academic Cycle</h1>
+      <p class="t-label" style="color:var(--muted);margin-bottom:1.25rem;font-size:.78rem;">HSC পদার্থবিজ্ঞান — বেসিক থেকে বোর্ড পর্যন্ত সম্পূর্ণ কভারেজ</p>
+      <div class="detail-prose"><p>HSC পদার্থবিজ্ঞান মানেই ভয়? আর না! এই কোর্সে Siam Vai-এর সহজ ব্যাখ্যায় প্রতিটি অধ্যায় ক্লিয়ার করো — ভেক্টর থেকে শুরু করে আধুনিক পদার্থবিজ্ঞান পর্যন্ত।</p>
+<p>প্রতি সপ্তাহে লাইভ ক্লাস, MCQ প্র্যাকটিস শিট এবং সৃজনশীল সমাধান কৌশল নিয়ে তুমি বোর্ড পরীক্ষায় A+ নিশ্চিত করতে পারবে।</p>
+<p>বিগত ৩ বছরে আমাদের ৯৮% শিক্ষার্থী পদার্থবিজ্ঞানে A পেয়েছে — তুমিও পারবে।</p></div>
+    </div>
+    <div class="detail-grid">
+      <div class="neumorphic-card detail-panel">
+        <h3><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">groups</span> Teacher Panel</h3>
+        <ul>
+          <li>
+            <span class="material-symbols-outlined">science</span>
+            <div><strong>Physics:</strong> <span style="color:var(--muted);">MD. Siam Khan, Apurbo Dada</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="neumorphic-card detail-panel">
+        <h3><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">star</span> Course Features</h3>
+        <ul>
+          <li><span class="material-symbols-outlined">check_circle</span> প্রতি সপ্তাহে লাইভ ইন্টারেক্টিভ ক্লাস</li>
+          <li><span class="material-symbols-outlined">check_circle</span> রেকর্ড করা ক্লাস আর্কাইভ</li>
+          <li><span class="material-symbols-outlined">check_circle</span> চ্যাপ্টার ভিত্তিক MCQ ও সৃজনশীল শিট</li>
+          <li><span class="material-symbols-outlined">check_circle</span> ডিজিটাল নোট ও E-class উপকরণ</li>
+          <li><span class="material-symbols-outlined">check_circle</span> মডেল টেস্ট ও মক বোর্ড পরীক্ষা</li>
+          <li><span class="material-symbols-outlined">check_circle</span> Dedicated সাপোর্ট গ্রুপ</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faq-section">
+      <h2 class="t-headline" style="color:var(--on-surface);margin-bottom:1.125rem;">সচরাচর জিজ্ঞাসা</h2>
+      
+      <div class="faq-item">
+        <button class="faq-btn  open" onclick="toggleFaq(this)">
+          <span>কোর্সটি কখন শুরু হবে?</span>
+          <span class="material-symbols-outlined faq-chevron">expand_less</span>
+        </button>
+        <div class="faq-body"><p>কোর্সটি ইতিমধ্যে চলছে — এনরোল করলে সাথে সাথে সব পুরোনো ক্লাস দেখতে পারবে এবং পরবর্তী লাইভ ক্লাসে যোগ দিতে পারবে।</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>MCQ ও সৃজনশীল দুটোই কভার হবে?</span>
+          <span class="material-symbols-outlined faq-chevron">expand_more</span>
+        </button>
+        <div class="faq-body"><p>হ্যাঁ, প্রতিটি অধ্যায়ের MCQ অনুশীলন এবং সৃজনশীল সমাধানের কৌশল আলাদাভাবে পড়ানো হয়।</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>কোর্স শেষে কি সার্টিফিকেট পাবো?</span>
+          <span class="material-symbols-outlined faq-chevron">expand_more</span>
+        </button>
+        <div class="faq-body"><p>হ্যাঁ, কোর্স সম্পন্ন করলে Physics Mania Siam-এর ডিজিটাল সার্টিফিকেট পাবে।</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span>রিফান্ড পলিসি কী?</span>
+          <span class="material-symbols-outlined faq-chevron">expand_more</span>
+        </button>
+        <div class="faq-body"><p>কোর্স কেনার ৭ দিনের মধ্যে সর্বোচ্চ ২টি ক্লাস দেখলে রিফান্ড পাবে।</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="sticky-enroll">
+  <div class="sticky-price">&#2547;1,000 <small>&#2547;1,500</small></div>
+  <button class="btn-enroll-sticky">
+    <span class="material-symbols-outlined" style="font-size:1.1rem;color:#fff;">login</span>
+    এনরোল করতে লগইন করো
+  </button>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="footer-brand-link" href="index.html">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD24QvAguQOii3fyqDFLB6CoWYjd9RxqBWSIByP5HRsulTtDb0Gd_ssNsGv_NJ3G1qDiwDY4V2lxffDWJJFkhpEQsRLdJRWPizqY2lYvHit6rGoKn1uw9q-SSxSawCEB5p6pVTxuNtRH1TRHHoa0M9XZypSAmAYvPacYd-YiIwcBEt0pZdIlrA9LF_A6pjvvdFB90pJGRcxNu9EWgBb0HilSNgOKD0snWXXmZ0ds7DR0SMsD4j8xqiR3bSIKSPmKRUP5H41BZqr2g" alt="">
+        <span class="brand-name">Physics Mania Siam</span>
+      </a>
+      <p class="footer-desc">A smart online platform for board and admission exams in Bangladesh. Concept, practice, and analytics – everything in one place.</p>
+      <div class="social-links">
+        <a class="social-link" href="#" aria-label="Website"><span class="material-symbols-outlined">public</span></a>
+        <a class="social-link" href="#" aria-label="YouTube"><span class="material-symbols-outlined">smart_display</span></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="link-group">
+        <h4>Quick Links</h4>
+        <a href="courses.html">HSC Final Revision Course</a>
+        <a href="courses.html">Medical Admission Batch</a>
+        <a href="courses.html">Engineering Admission Batch</a>
+      </div>
+      <div class="link-group">
+        <h4>Legal</h4>
+        <a href="#">About Us</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">FAQ</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&#169; 2025 Physics Mania Siam. All rights reserved.</p>
+    <p>Made with care in Bangladesh &#127991;</p>
+  </div>
+</footer><script>
+(function(){
+  const dd=document.getElementById('courses-dropdown'),btn=document.getElementById('courses-btn');
+  if(!dd||!btn)return;
+  btn.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  document.addEventListener('click',()=>{dd.classList.remove('open');btn.setAttribute('aria-expanded','false')});
+  dd.querySelectorAll('.dropdown-item').forEach(i=>i.addEventListener('click',()=>{dd.classList.remove('open');btn.setAttribute('aria-expanded','false')}));
+})();
+(function(){
+  const btn=document.getElementById('theme-toggle'),icon=document.getElementById('theme-icon'),html=document.documentElement;
+  function apply(t){html.classList.toggle('dark',t==='dark');html.classList.toggle('light',t==='light');icon.textContent=t==='dark'?'light_mode':'dark_mode'}
+  apply(localStorage.getItem('theme')||'dark');
+  btn.addEventListener('click',()=>{const n=html.classList.contains('dark')?'light':'dark';apply(n);localStorage.setItem('theme',n)});
+})();
+(function(){
+  const el=document.getElementById('desktop-enroll');
+  if(!el)return;
+  function check(){el.style.display=window.innerWidth>=768?'flex':'none'}
+  check();window.addEventListener('resize',check);
+})();
+function toggleFaq(btn){
+  btn.classList.toggle('open');
+  btn.querySelector('.faq-chevron').textContent=btn.classList.contains('open')?'expand_less':'expand_more';
+}
+</script>
+</body>
+</html>
